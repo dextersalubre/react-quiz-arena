@@ -38,10 +38,16 @@ export function quizReducer(state, action) {
             if (state.secondsLeft <= 1) {
                 return { ...state, secondsLeft: 0, status: 'finished' }
             }
+            case 'fifty': {
+  const question = state.questions[state.index]
+  const wrong = [0, 1, 2, 3].filter((i) => i !== ___)
+  return { ...state, hidden: wrong.slice(0, 2), fiftyUsed: ___ }
+}
             return { ...state, secondsLeft: state.secondsLeft - 1 }
         case 'restart':
             return { ...state, status: 'ready' }
         default:
+            
             throw new Error('Unknown action: ' + action.type)
     }
 }
