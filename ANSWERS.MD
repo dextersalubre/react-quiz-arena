@@ -14,17 +14,18 @@ ok) check will detect this failure and throw an error, triggering the catch bloc
 
 P3:C, because of the mispelling the screen goes blank because the typo triggers an unhandled error that crashes the React component tree. Actually: since my reducer doesnt recognize "strat" it throws an error and makes the page go blank.
 
-P4:A, because the correct answer index is 1 and B turns green. you earn zero points. Actually:answered wrong so the correct answered turn green and my answer turn red
+P4:A. The option text "A string of HTML" is index 0, but the correct answer is index 1. In optionClass, the correct option goes green (teal), the one the student picked goes red, and the others dim. The score doesn't change. Expect 0 / 120, with one red option, one green option, and two faded ones. Must mention: both the picked and the correct option get colored, and no points are awarded.
 
-P5:B, because the Next button receives focus, and no error occurs.
+P5:B. The click handler fires before React re-renders, so the Next button isn't in the DOM yet and nextRef.current is still null. Expect Next to appear and the Console to show a TypeError about null. If the useEffect is still in the file, the effect focuses Next afterward. Must mention: the ref is null inside the handler itself. See the grading note below.
 
-P6:B, because timer unmounts on the finish screen, and React runs its cleanup function to clearInterval.
+P6:B. When status becomes 'finished', App stops rendering <Timer>, and React runs the effect's cleanup, which calls clearInterval(id). Expect the timer to stop once the finish screen shows. Must mention: unmounting triggers the cleanup.
 
-P7: B, because StrictMode runs a setup-cleanup setup cycle, but the first interval is cleared, so one interval remains and ticks once per real second.
+P7: B. Strict Mode runs the effect twice, and without a cleanup the first interval never gets cleared. Both intervals dispatch 'tick' every second. Expect the clock to drop 2 seconds per real second. Must mention: two intervals are running at once.
 
-P8:B, because each call to useLocalStorage creates its own state. A new localStorage write does not automatically update the other component until it re-renders and reads it again.
-P9:
-P10:
+P8:A custom hook shares logic, not state. Each call gets its own useState, and localStorage is only read on that component's first render. Expect the other component not to update immediately. It would only pick up the new score if it remounted, for example after a refresh. Must mention: each hook call has separate state.
+
+P9:C. Three key presses cause 3 renders of FinishScreen and Leaderboard, and Strict Mode doubles each one, so 3 × 2 = 6. Expect "sorting" logged 6 times, with the duplicates possibly dimmed or grouped under a count. If React DevTools hides the second Strict Mode logs, students will see 3. Must mention: one render per key press, doubled by Strict Mode.
+P10:B. Header sits outside the provider, so useContext returns the default value, null, and destructuring difficulty from null throws an error. Expect a blank page, with the Console reporting it can't read or destructure difficulty of null. Must mention: outside the provider the value is null.
 
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
