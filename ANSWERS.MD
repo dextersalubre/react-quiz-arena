@@ -16,7 +16,7 @@ P3:C, because of the mispelling the screen goes blank because the typo triggers 
 
 P4:A, because the correct answer index is 1 and B turns green. you earn zero points. Actually:answered wrong so the correct answered turn green and my answer turn red
 
-P5:
+P5:B, because the Next button receives focus, and no error occurs.
 P6:
 P7:
 P8:
