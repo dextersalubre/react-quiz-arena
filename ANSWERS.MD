@@ -7,9 +7,12 @@ GitHub username:
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1:B, Because the application is running on react strict mode. Actually: The double request for questions.json is caused by React Strict Mode in your development environment, which intentionally mounts components twice to identify side effect
-P2:B, Because it could not fetch the questions.json. Actually: If I misspell questions.json, the fetch call will fail with a 404 Not Found response. In my code, the if (!res.ok) check will detect this failure and throw an error, triggering the catch block to set the status to 'error' and display the "Could not load the questions." message in the UI.
-P3:
+P1:B, Because the application is running on react strict mode. Actually: The double request for questions.json is caused by React Strict Mode in your development environment, which intentionally mounts components twice to identify side effect.
+
+P2:B, Because it could not fetch the questions.json. Actually: If I misspell questions.json, the fetch call will fail with a 404 Not Found response. In my code, the if (!res.
+ok) check will detect this failure and throw an error, triggering the catch block to set the status to 'error' and display the "Could not load the questions." message in the UI.
+
+P3:C, because of the mispelling the screen goes blank because the typo triggers an unhandled error that crashes the React component tree. Actually: since my reducer doesnt recognize "strat" it throws an error and makes the page go blank.
 P4:
 P5:
 P6:
