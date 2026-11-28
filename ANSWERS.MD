@@ -13,7 +13,9 @@ P2:B, Because it could not fetch the questions.json. Actually: If I misspell que
 ok) check will detect this failure and throw an error, triggering the catch block to set the status to 'error' and display the "Could not load the questions." message in the UI.
 
 P3:C, because of the mispelling the screen goes blank because the typo triggers an unhandled error that crashes the React component tree. Actually: since my reducer doesnt recognize "strat" it throws an error and makes the page go blank.
-P4:
+
+P4:A, because the correct answer index is 1 and B turns green. you earn zero points. Actually:answered wrong so the correct answered turn green and my answer turn red
+
 P5:
 P6:
 P7:
