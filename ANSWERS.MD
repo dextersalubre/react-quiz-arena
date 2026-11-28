@@ -17,8 +17,10 @@ P3:C, because of the mispelling the screen goes blank because the typo triggers 
 P4:A, because the correct answer index is 1 and B turns green. you earn zero points. Actually:answered wrong so the correct answered turn green and my answer turn red
 
 P5:B, because the Next button receives focus, and no error occurs.
-P6:
-P7:
+
+P6:B, because timer unmounts on the finish screen, and React runs its cleanup function to clearInterval.
+
+P7: B, because StrictMode runs a setup-cleanup setup cycle, but the first interval is cleared, so one interval remains and ticks once per real second.
 P8:
 P9:
 P10:
